@@ -109,7 +109,14 @@ function ava_seed_content() {
  */
 function ava_default_menu() {
 	return array(
-		ava_info_page_url( 'about' ) ? array( 'About', ava_info_page_url( 'about' ) ) : array( 'Mission', '#mission' ),
+		ava_info_page_url( 'about' ) ? array(
+			'About',
+			ava_info_page_url( 'about' ),
+			array(
+				array( 'About Us', ava_info_page_url( 'about' ) ),
+				array( 'Mission', '#mission' ),
+			),
+		) : array( 'Mission', '#mission' ),
 		array( 'Programs', '#programs' ),
 		array(
 			'Resources',

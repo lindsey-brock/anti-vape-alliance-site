@@ -84,28 +84,6 @@ HTML;
 		}
 	}
 
-	// Update only the original starter menu's exact Mission item. Do not overwrite custom navigation.
-	$about_page = get_page_by_path( 'about', OBJECT, 'page' );
-	$menu = wp_get_nav_menu_object( 'AVA Main Menu' );
-	if ( $menu && $about_page && 'publish' === $about_page->post_status ) {
-		foreach ( (array) wp_get_nav_menu_items( $menu->term_id ) as $item ) {
-			if ( 'custom' !== $item->type || 'Mission' !== $item->title || '#mission' !== $item->url || (int) $item->menu_item_parent ) {
-				continue;
-			}
-			$result = wp_update_nav_menu_item( $menu->term_id, $item->ID, array(
-				'menu-item-title'     => 'About',
-				'menu-item-type'      => 'post_type',
-				'menu-item-object'    => 'page',
-				'menu-item-object-id' => $about_page->ID,
-				'menu-item-position'  => (int) $item->menu_order,
-				'menu-item-status'    => 'publish',
-			) );
-			if ( is_wp_error( $result ) ) {
-				return;
-			}
-		}
-	}
-
 	// The original Support AVA program button now points to the Donate page.
 	$donate_url = ava_info_page_url( 'donate' );
 	if ( $donate_url ) {
@@ -119,4 +97,96 @@ HTML;
 	}
 
 	update_option( 'ava_info_pages_v1', 1, false );
+}
+
+/**
+ * Make the starter About menu a dropdown, including the original Mission link.
+ * Works for new installs and upgrades from the previous single-link preview.
+ * Only the named starter menu and its matching About/Mission items are touched.
+ */
+add_action( 'after_switch_theme', 'ava_upgrade_about_menu', 40 );
+add_action( 'admin_init', 'ava_upgrade_about_menu', 40 );
+function ava_upgrade_about_menu() {
+	if ( get_option( 'ava_about_menu_v2' ) || ( ! current_user_can( 'edit_theme_options' ) && ! doing_action( 'after_switch_theme' ) ) ) {
+		return;
+	}
+	$about_page = get_page_by_path( 'about', OBJECT, 'page' );
+	$menu       = wp_get_nav_menu_object( 'AVA Main Menu' );
+	if ( ! $menu || ! $about_page || 'publish' !== $about_page->post_status ) {
+		return;
+	}
+	$about_url = get_permalink( $about_page );
+	$items     = (array) wp_get_nav_menu_items( $menu->term_id );
+	$parent    = null;
+	foreach ( $items as $item ) {
+		if ( (int) $item->menu_item_parent ) {
+			continue;
+		}
+		$is_about = 'About' === $item->title &&
+			( ( 'post_type' === $item->type && 'page' === $item->object && (int) $item->object_id === (int) $about_page->ID ) ||
+				( 'custom' === $item->type && $about_url === $item->url ) );
+		$is_old_mission = 'Mission' === $item->title && 'custom' === $item->type && '#mission' === $item->url;
+		if ( $is_about || $is_old_mission ) {
+			$parent = $item;
+			break;
+		}
+	}
+	// Leave independently customized navigation alone.
+	if ( ! $parent ) {
+		update_option( 'ava_about_menu_v2', 1, false );
+		return;
+	}
+	if ( 'Mission' === $parent->title ) {
+		$result = wp_update_nav_menu_item( $menu->term_id, $parent->ID, array(
+			'menu-item-title'     => 'About',
+			'menu-item-type'      => 'post_type',
+			'menu-item-object'    => 'page',
+			'menu-item-object-id' => $about_page->ID,
+			'menu-item-position'  => (int) $parent->menu_order,
+			'menu-item-status'    => 'publish',
+		) );
+		if ( is_wp_error( $result ) ) {
+			return;
+		}
+	}
+	$has_about   = false;
+	$has_mission = false;
+	foreach ( $items as $item ) {
+		if ( (int) $item->menu_item_parent !== (int) $parent->ID ) {
+			continue;
+		}
+		if ( 'About Us' === $item->title &&
+			( ( 'post_type' === $item->type && 'page' === $item->object && (int) $item->object_id === (int) $about_page->ID ) || $about_url === $item->url ) ) {
+			$has_about = true;
+		}
+		if ( 'Mission' === $item->title && in_array( $item->url, array( '#mission', home_url( '/' ) . '#mission' ), true ) ) {
+			$has_mission = true;
+		}
+	}
+	if ( ! $has_about ) {
+		$result = wp_update_nav_menu_item( $menu->term_id, 0, array(
+			'menu-item-title'     => 'About Us',
+			'menu-item-type'      => 'post_type',
+			'menu-item-object'    => 'page',
+			'menu-item-object-id' => $about_page->ID,
+			'menu-item-parent-id' => $parent->ID,
+			'menu-item-status'    => 'publish',
+		) );
+		if ( is_wp_error( $result ) ) {
+			return;
+		}
+	}
+	if ( ! $has_mission ) {
+		$result = wp_update_nav_menu_item( $menu->term_id, 0, array(
+			'menu-item-title'     => 'Mission',
+			'menu-item-type'      => 'custom',
+			'menu-item-url'       => '#mission',
+			'menu-item-parent-id' => $parent->ID,
+			'menu-item-status'    => 'publish',
+		) );
+		if ( is_wp_error( $result ) ) {
+			return;
+		}
+	}
+	update_option( 'ava_about_menu_v2', 1, false );
 }
