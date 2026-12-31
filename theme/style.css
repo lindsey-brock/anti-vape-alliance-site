@@ -2,7 +2,7 @@
 Theme Name: Anti-Vaping Alliance
 Description: Lightweight, accessible theme for the Anti-Vaping Alliance (AVA), a student-founded and student-led nonprofit. Homepage sections are edited in Appearance > Customize, cards, curriculum and resources in the AVA Content menu, navigation in Appearance > Menus. Includes a secure built-in pledge and contact form (or use any form plugin shortcode), SEO and social sharing tags.
 Author: Anti-Vaping Alliance
-Version: 1.9.8
+Version: 1.9.9
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
@@ -64,7 +64,7 @@ h1,h2,h3,h4{color:var(--ava-brown);line-height:1.15}
 .admin-bar .ava-header{top:32px}
 @media (max-width:782px){.admin-bar .ava-header{top:46px}}
 @media (max-width:600px){.admin-bar .ava-header{top:0}}
-.ava-header .navin{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px}
+.ava-header .navin{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px}
 .ava-brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:900;color:var(--ava-brown);letter-spacing:-.3px;margin-right:auto}
 .ava-brand img{height:44px;width:auto}
 .ava-brand b{color:var(--ava-flame)}
@@ -84,6 +84,13 @@ h1,h2,h3,h4{color:var(--ava-brown);line-height:1.15}
 .ava-nav .menu-item-has-children:hover>.sub-toggle svg,.ava-nav .sub-open>.sub-toggle svg{transform:rotate(180deg)}
 .ava-cta{background:var(--ava-orange);color:var(--ava-espresso);padding:10px 16px;border-radius:10px;font-family:var(--ava-head);font-weight:800;font-size:14px;box-shadow:0 3px 0 var(--ava-rust);white-space:nowrap}
 .ava-cta:hover{background:var(--ava-amber)}
+.ava-header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.ava-cta-secondary{background:transparent;color:var(--ava-brown);box-shadow:none;border:2px solid var(--ava-brown);padding:8px 14px}
+.ava-cta-secondary:hover{background:var(--ava-cream)}
+.ava-mobile-pledge{display:none!important}
+.ava-brand{min-width:0}
+.ava-brand .name{white-space:nowrap}
+.menu-toggle{flex-shrink:0}
 .menu-toggle{display:none;background:none;border:2px solid var(--ava-brown);border-radius:10px;width:44px;height:44px;padding:0;cursor:pointer;color:var(--ava-brown);align-items:center;justify-content:center}
 .menu-toggle svg{width:22px;height:22px}
 .menu-toggle .i-close{display:none}
@@ -386,7 +393,7 @@ body.ava-modal-open .ava-proof{display:none}
 }
 @media (max-width:560px){.ava-cpanel-txt .num{display:none}.ava-ctab{grid-template-columns:1fr}.ava-ctab .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ava-ctab .n{font-size:16px}}
 
-@media (max-width:900px){
+@media (max-width:1100px){
   .menu-toggle{display:inline-flex}
   .ava-nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--ava-line);box-shadow:0 18px 30px rgba(88,54,43,.12);padding:8px 5% 18px}
   .ava-nav.open{display:block}
@@ -400,6 +407,8 @@ body.ava-modal-open .ava-proof{display:none}
   .ava-nav .sub-menu li{border-bottom:0}
   .ava-nav .sub-menu a{padding:10px 12px;font-size:16px}
   .ava-brand .name{display:none}
+}
+@media (max-width:900px){
   .resources,.contact-grid{grid-template-columns:1fr}
   .grid,.post-list{grid-template-columns:1fr}
   .ava-hero{padding:220px 5% 56px;min-height:min(760px,92vh)}
@@ -412,5 +421,36 @@ body.ava-modal-open .ava-proof{display:none}
   .ava-form .row{grid-template-columns:1fr}
   .card{padding:24px}
   .ava-cta{padding:9px 12px;font-size:13px}
+}
+@media (max-width:600px){
+  .ava-header .navin{gap:10px}
+  .ava-header-actions .ava-cta-secondary{display:none}
+  .ava-nav .ava-mobile-pledge{display:block!important;font-weight:800;color:var(--ava-brown)}
+}
+
+/* Dedicated About and Donate pages */
+.ava-info-intro{font-size:20px;line-height:1.55;color:var(--ava-muted);margin-bottom:32px}
+.ava-founders{border-top:4px solid var(--ava-orange);background:var(--ava-cream);border-radius:var(--ava-radius);padding:clamp(22px,4vw,36px)}
+.ava-founders h2,.ava-about-involved h2,.ava-donate-layout h2,.ava-gift-impact h2{margin:10px 0 16px}
+.ava-founders p,.ava-about-involved p,.ava-donate-layout p{margin:0 0 18px}
+.ava-founders .ava-founders-signature{margin:24px 0 0;padding-top:20px;border-top:1px solid var(--ava-line);color:var(--ava-brown)}
+.ava-about-involved{margin-top:42px}
+.ava-about-involved .btn{color:var(--ava-brown);text-decoration:none}
+.ava-about-involved .btn.primary{color:var(--ava-espresso)}
+.ava-donate-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,40px);align-items:start}
+.ava-qr-card{padding:24px 20px;text-align:center;background:var(--ava-cream);border:1px solid var(--ava-line);border-radius:var(--ava-radius);box-shadow:var(--ava-shadow)}
+.ava-qr-card h3{margin:0 0 8px}
+.ava-qr-card p{font-size:15px;line-height:1.4;margin-bottom:12px}
+.ava-qr-card .ava-donation-qr{width:min(256px,100%);height:auto;aspect-ratio:1;object-fit:contain;display:block;margin:16px auto 10px;image-rendering:pixelated;background:#fff;border-radius:0}
+.ava-qr-card .ava-qr-recipient{margin:0;color:var(--ava-brown)}
+.ava-qr-card .ava-qr-download{display:inline-block;margin-top:8px;font-size:14px}
+.ava-gift-impact{margin-top:46px}
+.ava-impact-grid{margin-top:20px;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ava-impact-grid .card{padding:23px}
+.ava-impact-grid .card p{margin:8px 0 0}
+.ava-donate-note{margin-top:26px!important;color:var(--ava-muted);font-size:15px}
+@media (max-width:700px){
+  .ava-donate-layout,.ava-impact-grid{grid-template-columns:1fr}
+  .ava-qr-card{max-width:360px;width:100%;margin:auto}
 }
 @media print{.ava-header,.ava-topbar,.ava-stripe,.ava-modal,.menu-toggle{display:none!important}}

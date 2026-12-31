@@ -42,9 +42,15 @@ defined( 'ABSPATH' ) || exit;
 				)
 			);
 			?>
+			<?php ava_header_cta( true ); ?>
 		</nav>
 
-		<?php ava_header_cta(); ?>
+		<div class="ava-header-actions">
+			<?php ava_header_cta(); ?>
+			<?php if ( ava_info_page_url( 'donate' ) ) : ?>
+				<a class="ava-cta ava-cta-donate" href="<?php echo esc_url( ava_info_page_url( 'donate' ) ); ?>"<?php if ( is_page( 'donate' ) ) : ?> aria-current="page"<?php endif; ?>><?php esc_html_e( 'Donate', 'ava-alliance' ); ?></a>
+			<?php endif; ?>
+		</div>
 
 		<button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
 			<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'ava-alliance' ); ?></span>

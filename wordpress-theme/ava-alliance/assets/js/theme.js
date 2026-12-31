@@ -21,7 +21,7 @@
 			if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
 		});
 		window.addEventListener('resize', function () {
-			if (window.innerWidth > 900) { setMenu(false); }
+			if (window.innerWidth > 1100) { setMenu(false); }
 		});
 	}
 
@@ -131,6 +131,7 @@
 				e.preventDefault();
 				setMenu(false);
 				openModal(name);
+				if (a.classList.contains('ava-mobile-pledge') && toggle) { lastFocus = toggle; }
 			}
 		});
 		Object.keys(modals).forEach(function (name) {

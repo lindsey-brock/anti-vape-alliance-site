@@ -232,11 +232,11 @@ function ava_paragraphs( $text ) {
 /**
  * Header call-to-action button (Customizer: Top Bar & Header).
  */
-function ava_header_cta() {
+function ava_header_cta( $mobile = false ) {
 	$label = ava_mod( 'header_cta_label' );
 	$url   = ava_mod( 'header_cta_url' );
 	if ( $label && $url ) {
-		printf( '<a class="ava-cta" href="%s">%s</a>', esc_url( ava_link( $url ) ), esc_html( $label ) );
+		printf( '<a class="%s" href="%s">%s</a>', $mobile ? 'ava-mobile-pledge' : 'ava-cta ava-cta-secondary', esc_url( ava_link( $url ) ), esc_html( $label ) );
 	}
 }
 
