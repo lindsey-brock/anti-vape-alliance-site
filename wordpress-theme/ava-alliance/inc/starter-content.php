@@ -29,7 +29,7 @@ function ava_seed_content() {
 		'ava_program'    => array(
 			array( 'Peer-Led Classroom Talks', 'Age-appropriate presentations for elementary and middle-school students covering vaping, nicotine, peer pressure, decision-making and healthy alternatives.', 'Bring AVA to Your School', '#school' ),
 			array( 'School Chapters', 'Students can build AVA clubs that connect high-school mentors with younger students and create ongoing prevention activities.', 'Start a Chapter', '#chapter' ),
-			array( 'Community Education', 'AVA works with PTAs, educators, families and community organizations to expand youth-centered vaping education.', 'Support AVA', ava_zelle_url() ),
+			array( 'Community Education', 'AVA works with PTAs, educators, families and community organizations to expand youth-centered vaping education.', 'Support AVA', ava_info_page_url( 'donate' ) ?: '#contact' ),
 		),
 		'ava_curriculum' => array(
 			array( 'Lesson Pack', 'Myth vs. fact, nicotine and addiction, peer-pressure scenarios, healthy choices and a student pledge activity.', 'Download PDF', 1, 'AVA-Be-the-Boss-of-Your-Choices.pdf', 'Be the Boss of Your Choices! – Student Worksheet 1 (Grades 4–6)' ),
@@ -109,7 +109,7 @@ function ava_seed_content() {
  */
 function ava_default_menu() {
 	return array(
-		array( 'Mission', '#mission' ),
+		ava_info_page_url( 'about' ) ? array( 'About', ava_info_page_url( 'about' ) ) : array( 'Mission', '#mission' ),
 		array( 'Programs', '#programs' ),
 		array(
 			'Resources',
@@ -209,7 +209,7 @@ function ava_upgrade_program_buttons() {
 	$targets = array(
 		'Bring AVA to Your School' => '#school',
 		'Start a Chapter'          => '#chapter',
-		'Support AVA'              => ava_zelle_url(),
+		'Support AVA'              => ava_info_page_url( 'donate' ) ?: '#contact',
 	);
 	foreach ( get_posts( array( 'post_type' => 'ava_program', 'post_status' => 'any', 'numberposts' => 20 ) ) as $program ) {
 		$label = get_post_meta( $program->ID, '_ava_btn_label', true );

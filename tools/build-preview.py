@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn the WordPress theme's rendered homepage into a static preview.
 
-The preview (index.html, blog.html, post-*.html + theme/, uploads/, preview-pdf/) is served by GitHub Pages and Netlify so
+The preview (index.html, about.html, donate.html, blog.html, post-*.html + theme/, uploads/, preview-pdf/) is served by GitHub Pages and Netlify so
 people can see the design without a WordPress install. Forms show a
 "preview only" message instead of sending.
 
@@ -100,7 +100,7 @@ def page_file(url):
     path = url[len(origin):].strip("/")
     if path == "":
         return "index.html"
-    return ("post-" if path != "blog" else "") + re.sub(r"[^a-z0-9-]+", "-", path.lower()) + ".html"
+    return ("post-" if path not in ("blog", "about", "donate") else "") + re.sub(r"[^a-z0-9-]+", "-", path.lower()) + ".html"
 
 
 def site_links(html):
@@ -191,7 +191,7 @@ def convert(html, this_file):
         html = html.replace('"' + url + '"', '"' + target + '"').replace('"' + url.rstrip("/") + '"', '"' + target + '"')
         html = html.replace('content="' + target + '"', 'content="' + PAGES_URL + target + '"')
         html = html.replace('href="' + target + '" rel="canonical"', 'href="' + PAGES_URL + target + '" rel="canonical"')
-    html = re.sub(r'<link rel="canonical" href="(post-[^"]+|blog\.html)">', lambda m: '<link rel="canonical" href="' + PAGES_URL + m.group(1) + '">', html)
+    html = re.sub(r'<link rel="canonical" href="(post-[^"]+|(?:about|donate|blog)\.html)">', lambda m: '<link rel="canonical" href="' + PAGES_URL + m.group(1) + '">', html)
     html = html.replace('href="' + origin + '/#', 'href="index.html#')
     if this_file != "index.html":
         html = html.replace('href="./"', 'href="index.html"')
@@ -246,7 +246,8 @@ if (root / "uploads").exists():
     shutil.rmtree(root / "uploads")
 for old in root.glob("post-*.html"):
     old.unlink()
-(root / "blog.html").unlink(missing_ok=True)
+for existing in ("blog.html", "about.html", "donate.html"):
+    (root / existing).unlink(missing_ok=True)
 while todo:
     url, raw = todo.popitem()
     name = page_file(url)
